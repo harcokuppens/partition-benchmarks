@@ -1,0 +1,15 @@
+#!/bin/bash
+go build
+FILES=machines/*
+echo "path strategy states inputs outputs blocks duration"
+for strategy in 0 1
+do
+    for f in $FILES 
+    do
+        ./esm -path "$f" -strategy "$strategy"
+    done
+done
+rm esm
+
+
+
